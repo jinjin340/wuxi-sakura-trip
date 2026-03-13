@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无锡樱花季6人4天3晚旅游攻略</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://webapi.amap.com/maps?v=1.4.15&key=5f7c204f302a93c7f4c17c9d261b6e50"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+    
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: #f8fafc;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, #f8b4b4 0%, #f687b3 100%);
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+    
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .card-img {
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    #map-container {
+      height: 500px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .day-tab {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .day-tab.active {
+      background-color: #f687b3;
+      color: white;
+    }
+    
+    .day-content {
+      display: none;
+    }
+    
+    .day-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      background-color: #f687b3;
+      border-radius: 50%;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 17px;
+      width: 2px;
+      height: calc(100% + 10px);
+      background-color: #e5e7eb;
+    }
+    
+    .timeline-item:last-child::after {
+      display: none;
+    }
+    
+    .spot-card {
+      border-left: 4px solid #f687b3;
+    }
+  </style>
+</head>
+<body>
+  <!-- 英雄区域 -->
+  <section class="hero-section">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">🌸 无锡樱花季</h1>
+      <h2 class="text-2xl md:text-3xl mb-4">6人4天3晚完整行程</h2>
+      <p class="text-xl md:text-2xl mb-8">2026年4月3日-4月6日</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full flex items-center">
+          <i class="fa fa-car mr-2"></i>
+          <span>7座车自驾</span>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full flex items-center">
+          <i class="fa fa-users mr-2"></i>
+          <span>6人同行</span>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full flex items-center">
+          <i class="fa fa-sun-o mr-2"></i>
+          <span>日落约18:30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 基础信息 -->
+  <section class="py-8 bg-pink-50">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center mb-2">
+            <i class="fa fa-home text-pink-500 text-xl mr-3"></i>
+            <h3 class="font-semibold">住宿</h3>
+          </div>
+          <p class="text-gray-600 text-sm">4.3-4.5 五湖大道地铁站旁民宿<br>4.5晚 市区洗浴中心</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center mb-2">
+            <i class="fa fa-ticket text-pink-500 text-xl mr-3"></i>
+            <h3 class="font-semibold">鼋头渚门票</h3>
+          </div>
+          <p class="text-gray-600 text-sm">成人90元/人<br>学生/60-69岁 45元</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center mb-2">
+            <i class="fa fa-exclamation-triangle text-pink-500 text-xl mr-3"></i>
+            <h3 class="font-semibold">管制信息</h3>
+          </div>
+          <p class="text-gray-600 text-sm">3.7-4.6 十里芳堤禁行<br>统一停长桥停车场</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm">
+          <div class="flex items-center mb-2">
+            <i class="fa fa-clock-o text-pink-500 text-xl mr-3"></i>
+            <h3 class="font-semibold">关键时间</h3>
+          </div>
+          <p class="text-gray-600 text-sm">4.6 15:00准时离开<br>惠山夜景19:30-21:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行程规划 -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">📅 每日行程</h2>
+      
+      <!-- 日期标签 -->
+      <div class="flex flex-wrap justify-center mb-8 border-b border-pink-200">
+        <div class="day-tab active px-6 py-3 font-medium" data-day="1">Day1 4.3</div>
+        <div class="day-tab px-6 py-3 font-medium" data-day="2">Day2 4.4</div>
+        <div class="day-tab px-6 py-3 font-medium" data-day="3">Day3 4.5</div>
+        <div class="day-tab px-6 py-3 font-medium" data-day="4">Day4 4.6</div>
+      </div>
+      
+      <!-- 第一天 -->
+      <div class="day-content active" data-day="1">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-2xl font-semibold mb-6 text-pink-600">Day1（4月3日 周四）：抵达→喂鸽子→万象城→晚餐</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="timeline-item pb-4">
+                <div class="font-medium">12:00-14:00 抵达无锡</div>
+                <p class="text-gray-500 text-sm">高铁抵达→前往五湖大道民宿</p>
+                <p class="text-gray-400 text-xs">无锡站10km/20分钟；东站20km/35分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">14:30-16:00 蠡湖之光（喂鸽子）</div>
+                <p class="text-gray-500 text-sm">自带面包屑或现场购买5元/小包</p>
+                <p class="text-gray-400 text-xs">距离民宿3km/8分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">16:00-17:30 无锡万象城</div>
+                <p class="text-gray-500 text-sm">88HARBOR 2.0主题街区逛街休闲</p>
+                <p class="text-gray-400 text-xs">距离民宿3km/8分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">17:30-19:00 晚餐</div>
+                <p class="text-gray-500 text-sm">推荐三凤酒家（酱排骨、蟹粉小笼）</p>
+                <p class="text-gray-400 text-xs">人均60元</p>
+              </div>
+              <div class="timeline-item">
+                <div class="font-medium">19:00-20:30 返回民宿休息</div>
+                <p class="text-gray-500 text-sm">自由活动，南长街留至4.4晚</p>
+              </div>
+            </div>
+            <div class="bg-pink-50 p-6 rounded-lg">
+              <h4 class="font-semibold mb-4 text-pink-600"><i class="fa fa-map-marker mr-2"></i>当日路线</h4>
+              <button class="w-full bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition mb-3" onclick="openAMap('120.389052,31.311439', '120.239620,31.418680')">
+                <i class="fa fa-car mr-2"></i>无锡站→民宿导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition mb-3" onclick="openAMap('120.239620,31.418680', '120.227995,31.517799')">
+                <i class="fa fa-car mr-2"></i>民宿→蠡湖之光导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition" onclick="openAMap('120.282791,31.514054', '120.322149,31.551464')">
+                <i class="fa fa-car mr-2"></i>万象城→晚餐点导航
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 第二天 -->
+      <div class="day-content" data-day="2">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-2xl font-semibold mb-6 text-pink-600">Day2（4月4日 周五）：鼋头渚樱花→红沙湾日落→南长街夜景</h3>
+          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+            <p class="text-yellow-800"><i class="fa fa-star mr-2"></i><strong>核心日！</strong>鼋头渚赏樱+太湖日落+南长街夜游</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="timeline-item pb-4">
+                <div class="font-medium">07:30-08:00 民宿早餐→自驾出发</div>
+                <p class="text-gray-500 text-sm">避开人流高峰，确保早入园</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">08:00-08:40 前往鼋头渚</div>
+                <p class="text-gray-500 text-sm">导航「长桥停车场」，乘免费接驳车</p>
+                <p class="text-gray-400 text-xs">12km/25分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">08:40-15:00 鼋头渚园内游览</div>
+                <p class="text-gray-500 text-sm">太湖仙岛→长春桥→樱花谷→广福寺素面→鹿顶山</p>
+                <p class="text-gray-400 text-xs">门票90元，含游船+景区公交</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">15:40-18:40 红沙湾太湖日落</div>
+                <p class="text-gray-500 text-sm">日落约18:30，提前1小时占位</p>
+                <p class="text-gray-400 text-xs">门票20元/人，15km/35分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">19:40-22:00 南长街夜游</div>
+                <p class="text-gray-500 text-sm">清名桥、古运河、红灯笼夜景</p>
+                <p class="text-gray-400 text-xs">22km/45分钟</p>
+              </div>
+              <div class="timeline-item">
+                <div class="font-medium">22:00-22:20 返回民宿休息</div>
+                <p class="text-gray-400 text-xs">8km/20分钟</p>
+              </div>
+            </div>
+            <div class="bg-pink-50 p-6 rounded-lg">
+              <h4 class="font-semibold mb-4 text-pink-600"><i class="fa fa-map-marker mr-2"></i>当日路线</h4>
+              <button class="w-full bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition mb-3" onclick="openAMap('120.239620,31.418680', '120.227995,31.517799')">
+                <i class="fa fa-car mr-2"></i>民宿→鼋头渚导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition mb-3" onclick="openAMap('120.227995,31.517799', '120.250000,31.450000')">
+                <i class="fa fa-car mr-2"></i>鼋头渚→红沙湾导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition" onclick="openAMap('120.250000,31.450000', '120.322149,31.551464')">
+                <i class="fa fa-car mr-2"></i>红沙湾→南长街导航
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 第三天 -->
+      <div class="day-content" data-day="3">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-2xl font-semibold mb-6 text-pink-600">Day3（4月5日 周六）：惠山古镇→南禅寺→惠山森林公园夜景</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="timeline-item pb-4">
+                <div class="font-medium">08:30-09:00 民宿早餐→退房</div>
+                <p class="text-gray-500 text-sm">行李寄存前台，轻装出行</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">09:00-12:00 惠山古镇</div>
+                <p class="text-gray-500 text-sm">逛古街、寄畅园、锡惠公园</p>
+                <p class="text-gray-400 text-xs">10km/25分钟，免费</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">12:00-13:30 午餐（惠山古镇老菜馆）</div>
+                <p class="text-gray-500 text-sm">酱排骨、梁溪脆鳝，人均80元</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">13:30-15:30 南禅寺浅逛+补给</div>
+                <p class="text-gray-500 text-sm">穆桂英美食买玉兰饼、梅花糕</p>
+                <p class="text-gray-400 text-xs">6km/15分钟，寺院外围免费</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">15:30-17:30 锡惠公园休闲</div>
+                <p class="text-gray-500 text-sm">寄畅园漫步，避开人流高峰</p>
+                <p class="text-gray-400 text-xs">3km/10分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">17:30-19:00 简单晚餐</div>
+                <p class="text-gray-500 text-sm">市区家常菜馆，人均60-70元</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">19:00-21:00 惠山森林公园登顶</div>
+                <p class="text-gray-500 text-sm">西南门入口，登顶看无锡夜景</p>
+                <p class="text-gray-400 text-xs">10km/25分钟，19:30-21:00最佳</p>
+              </div>
+              <div class="timeline-item">
+                <div class="font-medium">21:30后 洗浴中心休息</div>
+                <p class="text-gray-500 text-sm">含过夜、简餐、休闲设施</p>
+              </div>
+            </div>
+            <div class="bg-pink-50 p-6 rounded-lg">
+              <h4 class="font-semibold mb-4 text-pink-600"><i class="fa fa-map-marker mr-2"></i>当日路线</h4>
+              <button class="w-full bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition mb-3" onclick="openAMap('120.239620,31.418680', '120.274833,31.575451')">
+                <i class="fa fa-car mr-2"></i>民宿→惠山古镇导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition mb-3" onclick="openAMap('120.274833,31.575451', '120.308640,31.566744')">
+                <i class="fa fa-car mr-2"></i>惠山古镇→南禅寺导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition" onclick="openAMap('120.298430,31.580000', '120.298430,31.680282')">
+                <i class="fa fa-car mr-2"></i>市区→惠山森林公园导航
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 第四天 -->
+      <div class="day-content" data-day="4">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-2xl font-semibold mb-6 text-pink-600">Day4（4月6日 周日）：蠡园→南禅寺→返程</h3>
+          <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+            <p class="text-red-800"><i class="fa fa-clock-o mr-2"></i><strong>重要！</strong>15:00准时离开无锡</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <div class="timeline-item pb-4">
+                <div class="font-medium">09:00-10:00 洗浴中心早餐</div>
+                <p class="text-gray-500 text-sm">自由休闲，缓解疲劳</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">10:00-12:00 洗浴中心午餐</div>
+                <p class="text-gray-500 text-sm">含在消费内，无需额外外出</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">12:00-12:30 自驾前往蠡园</div>
+                <p class="text-gray-500 text-sm">蠡园门票45元/人</p>
+                <p class="text-gray-400 text-xs">8km/20分钟</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">12:30-13:30 蠡园游览</div>
+                <p class="text-gray-500 text-sm">桃红柳绿，漫步柳堤花雨</p>
+                <p class="text-gray-400 text-xs">1.5小时</p>
+              </div>
+              <div class="timeline-item pb-4">
+                <div class="font-medium">13:30-14:30 自驾前往南禅寺</div>
+                <p class="text-gray-500 text-sm">买伴手礼（玉兰饼、梅花糕）</p>
+                <p class="text-gray-400 text-xs">5km/15分钟</p>
+              </div>
+              <div class="timeline-item">
+                <div class="font-medium">14:30-15:00 前往车站返程</div>
+                <p class="text-gray-500 text-sm">南禅寺→无锡站3km/10分钟</p>
+              </div>
+            </div>
+            <div class="bg-pink-50 p-6 rounded-lg">
+              <h4 class="font-semibold mb-4 text-pink-600"><i class="fa fa-map-marker mr-2"></i>当日路线</h4>
+              <button class="w-full bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition mb-3" onclick="openAMap('120.280000,31.500000', '120.258709,31.516275')">
+                <i class="fa fa-car mr-2"></i>洗浴中心→蠡园导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition mb-3" onclick="openAMap('120.258709,31.516275', '120.308640,31.566744')">
+                <i class="fa fa-car mr-2"></i>蠡园→南禅寺导航
+              </button>
+              <button class="w-full bg-pink-400 text-white px-4 py-2 rounded-lg hover:bg-pink-500 transition" onclick="openAMap('120.308640,31.566744', '120.389052,31.311439')">
+                <i class="fa fa-train mr-2"></i>南禅寺→无锡站导航
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 景点介绍 -->
+  <section class="py-12 bg-pink-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">🏞️ 景点介绍</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 鼋头渚 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="h-48 bg-gradient-to-r from-pink-300 to-rose-300 flex items-center justify-center">
+            <i class="fa fa-tree text-white text-6xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">鼋头渚</h3>
+            <div class="flex items-center mb-3">
+              <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded">必去</span>
+              <span class="bg-yellow-100 text-yellow-600 text-xs px-2 py-1 rounded ml-2">赏樱</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">太湖第一名胜，3万株樱花，樱花季必去！</p>
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>08:00-17:30</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-ticket mr-2"></i>
+              <span>90元/人</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 南长街 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="h-48 bg-gradient-to-r from-purple-300 to-indigo-300 flex items-center justify-center">
+            <i class="fa fa-moon-o text-white text-6xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">南长街</h3>
+            <div class="flex items-center mb-3">
+              <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded">必去</span>
+              <span class="bg-purple-100 text-purple-600 text-xs px-2 py-1 rounded ml-2">夜景</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">清名桥古运河夜景，红灯笼璀璨，小吃美食聚集地</p>
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>全天开放</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-ticket mr-2"></i>
+              <span>免费</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 惠山古镇 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="h-48 bg-gradient-to-r from-amber-300 to-orange-300 flex items-center justify-center">
+            <i class="fa fa-home text-white text-6xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">惠山古镇</h3>
+            <div class="flex items-center mb-3">
+              <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded">必去</span>
+              <span class="bg-green-100 text-green-600 text-xs px-2 py-1 rounded ml-2">古镇</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">千年古镇，寄畅园江南园林典范，早市烟火气浓</p>
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>全天开放</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-ticket mr-2"></i>
+              <span>免费</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 红沙湾 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="h-48 bg-gradient-to-r from-red-300 to-orange-300 flex items-center justify-center">
+            <i class="fa fa-sun-o text-white text-6xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">红沙湾</h3>
+            <div class="flex items-center mb-3">
+              <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded">必去</span>
+              <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded ml-2">日落</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">270°太湖日落绝佳观赏点，拍照出片率高</p>
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>全天开放</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-ticket mr-2"></i>
+              <span>20元/人</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 惠山森林公园 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="h-48 bg-gradient-to-r from-green-300 to-teal-300 flex items-center justify-center">
+            <i class="fa fa-cloud text-white text-6xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">惠山森林公园</h3>
+            <div class="flex items-center mb-3">
+              <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded">必去</span>
+              <span class="bg-blue-100 text-blue-600 text-xs px-2 py-1 rounded ml-2">夜景</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">登顶二茅峰/三茅峰，俯瞰无锡全城夜景</p>
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>19:30-21:00最佳</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-ticket mr-2"></i>
+              <span>免费</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 蠡园 -->
+        <div class="card bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="h-48 bg-gradient-to-r from-pink-300 to-rose-300 flex items-center justify-center">
+            <i class="fa fa-leaf text-white text-6xl"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">蠡园</h3>
+            <div class="flex items-center mb-3">
+              <span class="bg-blue-100 text-blue-600 text-xs px-2 py-1 rounded">新增</span>
+              <span class="bg-pink-100 text-pink-600 text-xs px-2 py-1 rounded ml-2">赏景</span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">桃红柳绿醉春风，柳堤2000多米，600多棵桃树</p>
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <i class="fa fa-clock-o mr-2"></i>
+              <span>07:00-17:30</span>
+            </div>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="fa fa-ticket mr-2"></i>
+              <span>45元/人</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 美食推荐 -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">🍜 美食清单</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-semibold mb-4 text-pink-600">湖滨商业街/万象城</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>三凤酒家</strong> - 酱排骨、蟹粉小笼、玉兰饼，人均60-80元</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span>万象城各类餐厅 - 适配不同口味</span>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-semibold mb-4 text-pink-600">鼋头渚内</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>广福寺素面</strong> - 20元/碗，山泉熬汤，必吃</span>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-semibold mb-4 text-pink-600">惠山古镇</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>忆秦园小笼包</strong> - 总店，《舌尖》推荐</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>青山奇汤圆</strong></span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>朱顺兴油酥</strong></span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>新万兴银丝面</strong></span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>惠山古镇老菜馆</strong> - 酱排骨、梁溪脆鳝，人均80元</span>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-semibold mb-4 text-pink-600">南长街/南禅寺</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>穆桂英美食</strong> - 玉兰饼、银丝面、梁溪脆鳝</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>梅花糕</strong> - 无锡特色小吃</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-cutlery text-pink-400 mr-3"></i>
+              <span><strong>豆腐花</strong></span>
+            </li>
+          </ul>
+          <div class="mt-4 pt-4 border-t">
+            <p class="font-medium text-pink-600">必吃小吃</p>
+            <p class="text-gray-600 text-sm">无锡小笼包、酱排骨、玉兰饼、梅花糕、油面筋、糖芋头</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 公里数总览 -->
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">🚗 自驾公里数总览</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full bg-white rounded-lg shadow-lg">
+          <thead>
+            <tr class="bg-pink-500 text-white">
+              <th class="py-3 px-4 text-left">路段</th>
+              <th class="py-3 px-4 text-center">距离</th>
+              <th class="py-3 px-4 text-center">时间</th>
+              <th class="py-3 px-4 text-left">备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b">
+              <td class="py-3 px-4">无锡站→民宿</td>
+              <td class="py-3 px-4 text-center">10km</td>
+              <td class="py-3 px-4 text-center">20分钟</td>
+              <td class="py-3 px-4 text-gray-500">高铁抵达后前往</td>
+            </tr>
+            <tr class="border-b bg-pink-50">
+              <td class="py-3 px-4">民宿→蠡湖之光</td>
+              <td class="py-3 px-4 text-center">3km</td>
+              <td class="py-3 px-4 text-center">8分钟</td>
+              <td class="py-3 px-4 text-gray-500">新增行程-喂鸽子</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4">民宿→鼋头渚</td>
+              <td class="py-3 px-4 text-center">12km</td>
+              <td class="py-3 px-4 text-center">25分钟</td>
+              <td class="py-3 px-4 text-gray-500">避堵核心路线</td>
+            </tr>
+            <tr class="border-b bg-pink-50">
+              <td class="py-3 px-4">鼋头渚→红沙湾</td>
+              <td class="py-3 px-4 text-center">15km</td>
+              <td class="py-3 px-4 text-center">35分钟</td>
+              <td class="py-3 px-4 text-gray-500">避开管制路段</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4">红沙湾→南长街</td>
+              <td class="py-3 px-4 text-center">22km</td>
+              <td class="py-3 px-4 text-center">45分钟</td>
+              <td class="py-3 px-4 text-gray-500">夜游南长街</td>
+            </tr>
+            <tr class="border-b bg-pink-50">
+              <td class="py-3 px-4">民宿→惠山古镇</td>
+              <td class="py-3 px-4 text-center">10km</td>
+              <td class="py-3 px-4 text-center">25分钟</td>
+              <td class="py-3 px-4 text-gray-500">必去景点</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4">惠山→森林公园</td>
+              <td class="py-3 px-4 text-center">10km</td>
+              <td class="py-3 px-4 text-center">25分钟</td>
+              <td class="py-3 px-4 text-gray-500">登顶看夜景</td>
+            </tr>
+            <tr class="border-b bg-pink-50">
+              <td class="py-3 px-4">洗浴中心→蠡园</td>
+              <td class="py-3 px-4 text-center">8km</td>
+              <td class="py-3 px-4 text-center">20分钟</td>
+              <td class="py-3 px-4 text-gray-500">Day4新增</td>
+            </tr>
+            <tr class="border-b">
+              <td class="py-3 px-4">蠡园→南禅寺</td>
+              <td class="py-3 px-4 text-center">5km</td>
+              <td class="py-3 px-4 text-center">15分钟</td>
+              <td class="py-3 px-4 text-gray-500">Day4新增</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4">南禅寺→无锡站</td>
+              <td class="py-3 px-4 text-center">3km</td>
+              <td class="py-3 px-4 text-center">10分钟</td>
+              <td class="py-3 px-4 text-gray-500">返程</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实用贴士 -->
+  <section class="py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">💡 实用贴士</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-pink-400">
+          <h3 class="font-semibold text-lg mb-4"><i class="fa fa-car text-pink-500 mr-2"></i>自驾</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>• 鼋头渚早8点后车位紧张，务必7:30前出发</li>
+            <li>• 全程7座车，6人分摊约100元/人/3天</li>
+            <li>• 导航优先选"避开管制路段"</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-pink-400">
+          <h3 class="font-semibold text-lg mb-4"><i class="fa fa-ticket text-pink-500 mr-2"></i>鼋头渚</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>• 提前1天预约门票，8:40前入园</li>
+            <li>• 穿舒适鞋子，带防晒、雨具</li>
+            <li>• 游船末班16:30，务必15:30前到码头</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-pink-400">
+          <h3 class="font-semibold text-lg mb-4"><i class="fa fa-tree text-pink-500 mr-2"></i>惠山夜爬</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>• 走盘山公路更安全，带手电、驱蚊水</li>
+            <li>• 21:00前下山有接驳车（20元/人）</li>
+            <li>• 6人同行，不要单独行动</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-pink-400">
+          <h3 class="font-semibold text-lg mb-4"><i class="fa fa-clock-o text-pink-500 mr-2"></i>4.6行程</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>• 严格把控时间，13:30前离开南禅寺</li>
+            <li>• 若去灵山大佛需取消蠡园</li>
+            <li>• 15:00准时离开无锡</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 地图展示 -->
+  <section class="py-12 bg-pink-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8 text-center">🗺️ 旅游路线地图</h2>
+      <div id="map-container" class="shadow-lg"></div>
+    </div>
+  </section>
+
+  <!-- 底部信息 -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <h3 class="text-xl font-semibold mb-4">🌸 无锡樱花季6人4天3晚行程</h3>
+        <p class="mb-4">2026年4月3日-4月6日</p>
+        <p class="text-gray-400">祝您旅途愉快！</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 初始化地图
+    var map = new AMap.Map('map-container', {
+      zoom: 11,
+      center: [120.270000, 31.500000],
+      resizeEnable: true
+    });
+    
+    // 景点坐标
+    var locations = {
+      '五湖大道民宿': [120.239620, 31.418680],
+      '蠡湖之光': [120.227995, 31.517799],
+      '万象城': [120.282791, 31.514054],
+      '鼋头渚': [120.227995, 31.517799],
+      '红沙湾': [120.250000, 31.450000],
+      '南长街': [120.322149, 31.551464],
+      '惠山古镇': [120.274833, 31.575451],
+      '南禅寺': [120.308640, 31.566744],
+      '蠡园': [120.258709, 31.516275],
+      '惠山森林公园': [120.298430, 31.680282]
+    };
+    
+    // 标记点数据
+    var markers = [
+      { position: locations['五湖大道民宿'], title: '五湖大道民宿', content: '4.3-4.5住宿', day: '1' },
+      { position: locations['蠡湖之光'], title: '蠡湖之光', content: 'Day1喂鸽子', day: '1' },
+      { position: locations['万象城'], title: '无锡万象城', content: 'Day1逛街', day: '1' },
+      { position: locations['鼋头渚'], title: '鼋头渚', content: 'Day2赏樱', day: '2' },
+      { position: locations['红沙湾'], title: '红沙湾', content: 'Day2太湖日落', day: '2' },
+      { position: locations['南长街'], title: '南长街', content: 'Day2夜游', day: '2' },
+      { position: locations['惠山古镇'], title: '惠山古镇', content: 'Day3必去', day: '3' },
+      { position: locations['南禅寺'], title: '南禅寺', content: 'Day3/4', day: '3' },
+      { position: locations['蠡园'], title: '蠡园', content: 'Day4新增', day: '4' },
+      { position: locations['惠山森林公园'], title: '惠山森林公园', content: 'Day3夜景', day: '3' }
+    ];
+    
+    // 添加标记
+    markers.forEach(function(m) {
+      var marker = new AMap.Marker({
+        position: m.position,
+        title: m.title,
+        extData: { day: m.day },
+        map: map
+      });
+      
+      var infoWindow = new AMap.InfoWindow({
+        content: '<div style="padding:5px;"><h4 style="font-weight:bold;margin-bottom:5px;">' + m.title + '</h4><p>' + m.content + '</p></div>',
+        offset: new AMap.Pixel(0, -30)
+      });
+      
+      marker.on('click', function() {
+        infoWindow.open(map, marker.getPosition());
+      });
+    });
+    
+    // 绘制路线 - Day1
+    var day1Path = [
+      locations['五湖大道民宿'],
+      locations['蠡湖之光'],
+      locations['万象城']
+    ];
+    
+    // 绘制路线 - Day2
+    var day2Path = [
+      locations['五湖大道民宿'],
+      locations['鼋头渚'],
+      locations['红沙湾'],
+      locations['南长街']
+    ];
+    
+    // 绘制路线 - Day3
+    var day3Path = [
+      locations['五湖大道民宿'],
+      locations['惠山古镇'],
+      locations['南禅寺'],
+      locations['惠山森林公园']
+    ];
+    
+    // 绘制路线 - Day4
+    var day4Path = [
+      locations['蠡园'],
+      locations['南禅寺']
+    ];
+    
+    // 添加所有路线
+    var polyline1 = new AMap.Polyline({
+      path: day1Path,
+      strokeColor: '#f687b3',
+      strokeWeight: 3,
+      strokeOpacity: 0.8,
+      map: map
+    });
+    
+    var polyline2 = new AMap.Polyline({
+      path: day2Path,
+      strokeColor: '#f472b6',
+      strokeWeight: 3,
+      strokeOpacity: 0.8,
+      map: map
+    });
+    
+    var polyline3 = new AMap.Polyline({
+      path: day3Path,
+      strokeColor: '#ec4899',
+      strokeWeight: 3,
+      strokeOpacity: 0.8,
+      map: map
+    });
+    
+    var polyline4 = new AMap.Polyline({
+      path: day4Path,
+      strokeColor: '#db2777',
+      strokeWeight: 3,
+      strokeOpacity: 0.8,
+      map: map
+    });
+    
+    // 自动调整视野
+    map.setFitView();
+    
+    // 日期标签切换
+    document.querySelectorAll('.day-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var day = this.getAttribute('data-day');
+        
+        document.querySelectorAll('.day-tab').forEach(function(t) {
+          t.classList.remove('active');
+        });
+        document.querySelectorAll('.day-content').forEach(function(c) {
+          c.classList.remove('active');
+        });
+        
+        this.classList.add('active');
+        document.querySelector('.day-content[data-day="' + day + '"]').classList.add('active');
+      });
+    });
+    
+    // 打开高德地图导航
+    function openAMap(start, end) {
+      var url = 'https://uri.amap.com/navigation?from=' + start + '&to=' + end + '&mode=driving&policy=1';
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
